@@ -11,7 +11,7 @@ import (
 	"github.com/caasmo/restinpieces-acme"
 )
 
-const JobTypeAcmeCert = "job_type_acme_cert"
+const JobTypeAcmeCert = "acme_cert"
 
 func main() {
 	// Create a simple slog text logger that outputs to stdout

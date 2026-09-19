@@ -40,7 +40,7 @@ Copy what [`cmd/example/main.go`](https://github.com/caasmo/restinpieces-acme/bl
 ```go
 certHandler := acme.NewCertHandler(app.ConfigStore(), logger)
 
-err = srv.AddJobHandler("job_type_acme_cert", certHandler)
+err = srv.AddJobHandler("acme_cert", certHandler)
 if err != nil {
     logger.Error("Failed to register certificate job handler", "error", err)
     os.Exit(1)
@@ -53,7 +53,7 @@ Each entry under `scheduler.jobs` is one schedule:
 
 ```bash
 ripc scaffold job acme_cert
-ripc set scheduler.jobs.acme_cert.job_type job_type_acme_cert
+ripc set scheduler.jobs.acme_cert.job_type acme_cert
 ripc set scheduler.jobs.acme_cert.activated true
 ```
 
@@ -160,7 +160,7 @@ Demonstrates how to integrate the `acme.CertHandler` into a [restinpieces](https
 **Functionality**:  
 - Initializes the framework components (database, secure config store)
 - Builds the handler from the application's config store (`app.ConfigStore()`)
-- Registers the handler with the framework's job runner for the `job_type_acme_cert` job type
+- Registers the handler with the framework's job runner for the `acme_cert` job type
 - Starts the framework server/runner
 
 **Usage**:  
