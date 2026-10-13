@@ -72,7 +72,7 @@ func NewCertHandler(store config.SecureStore, logger *slog.Logger) *CertHandler 
 	if store == nil || logger == nil {
 		panic("NewCertHandler: received nil store or logger")
 	}
-	handlerLogger := logger.With("job_handler", "acme_cert")
+	handlerLogger := logger.With("log_label", "llj:acme_cert")
 	legolog.SetDefault(handlerLogger)
 
 	return &CertHandler{
