@@ -118,6 +118,8 @@ Generate the account key with:
 openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out acme_account_ec256.key
 ```
 
+The account key is separate from the certificate key. The handler requests an ECDSA P-384 key pair for the leaf certificate: P-384 is the CNSA 1.0 signature curve and the strongest ECDSA curve lego supports. The NSA's CNSA 2.0 advisory makes quantum-resistant algorithms mandatory for new NSS acquisitions from January 1, 2027, so P-384 is the strongest classical baseline available ahead of the post-quantum transition.
+
 ### Request the Certificate
 
 ```bash

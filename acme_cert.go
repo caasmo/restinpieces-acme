@@ -196,11 +196,16 @@ func (h *CertHandler) Handle(ctx context.Context, job db.Job) error {
 
 	// --- Obtain the certificate ---
 	// Bundle asks for the full chain (the certificate plus its intermediate).
-	// KeyType asks for an ECDSA P-256 key pair for the certificate.
+	// KeyType asks for an ECDSA P-384 key pair for the certificate. P-384 is
+	// the CNSA 1.0 signature curve and the strongest ECDSA curve lego
+	// supports. The NSA's CNSA 2.0 advisory makes quantum-resistant algorithms
+	// mandatory for new NSS acquisitions from January 1, 2027, so P-384 is the
+	// strongest classical baseline available ahead of the post-quantum
+	// transition.
 	request := certificate.ObtainRequest{
 		Domains:        acmeCfg.Domains,
 		Bundle:         true,
-		KeyType:        certcrypto.EC256,
+		KeyType:        certcrypto.EC384,
 		Profile:        acmeCfg.Profile,
 		ReplacesCertID: decision.replacesCertID,
 	}
